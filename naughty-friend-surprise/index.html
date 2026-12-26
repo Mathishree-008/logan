@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#160d35" />
+  <title>Mission: Logan — Unlimited Trouble</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="universe"></canvas>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Mission Logan home"><span class="brand-icon">✦</span> FRIENDSHIP.exe</a>
+    <span class="top-label">A tiny universe made for Logan</span>
+  </header>
+
+  <main>
+    <section class="scene active" id="home" aria-labelledby="hero-title">
+      <div class="hero-content glass-panel">
+        <p class="eyebrow"><span class="pulse-dot"></span> SECRET FRIENDSHIP MISSION</p>
+        <div class="planet planet-main"><span> L </span></div>
+        <h1 id="hero-title">Hey, <span class="gradient-text">Logan!</span></h1>
+        <p class="hero-subtitle">Welcome, <strong>Unlimited Trouble</strong>.</p>
+        <p class="body-copy">You have officially entered a secret universe. There are silly awards, questionable memories and one little message waiting for you.</p>
+        <button class="primary-btn" data-next="museum">Start the mission <span>↗</span></button>
+        <p class="tiny-note">Warning: excessive teasing ahead.</p>
+      </div>
+      <div class="floating-label label-left">100% chaos energy</div>
+      <div class="floating-label label-right">Friendship level: rare ✧</div>
+    </section>
+
+    <section class="scene" id="museum" aria-labelledby="museum-title">
+      <div class="section-heading">
+        <p class="eyebrow">01 / THE AWARDS CEREMONY</p>
+        <h2 id="museum-title">The <span class="gradient-text">Unlimited Trouble</span> Hall of Fame</h2>
+        <p>After careful research (and absolutely no evidence), these awards are yours.</p>
+      </div>
+      <div class="award-grid">
+        <article class="award-card" style="--tilt:-2deg"><div class="award-icon">🏆</div><span class="award-number">AWARD 01</span><h3>Professional Troublemaker</h3><p>For turning a peaceful day into a full comedy episode.</p></article>
+        <article class="award-card" style="--tilt:1.5deg"><div class="award-icon">🎭</div><span class="award-number">AWARD 02</span><h3>Drama Without Limits</h3><p>For making even the smallest argument feel like a movie climax.</p></article>
+        <article class="award-card" style="--tilt:-1deg"><div class="award-icon">⚡</div><span class="award-number">AWARD 03</span><h3>Comeback Champion</h3><p>For always having one more teasing reply ready.</p></article>
+      </div>
+      <div class="button-row"><button class="secondary-btn" data-back="home">← Back</button><button class="primary-btn" data-next="memories">Unlock the memories <span>↗</span></button></div>
+    </section>
+
+    <section class="scene" id="memories" aria-labelledby="memories-title">
+      <div class="section-heading">
+        <p class="eyebrow">02 / THE MEMORY GALAXY</p>
+        <h2 id="memories-title">Our little <span class="gradient-text">chaos collection</span></h2>
+        <p>Tap each floating memory card. Some friendly teasing has been detected.</p>
+      </div>
+      <div class="memory-grid">
+        <button class="memory-card memory-one" data-memory="The silly arguments that start over absolutely nothing… and somehow become the funniest part of the day."><span class="memory-emoji">💬</span><strong>Pointless arguments</strong><small>Tap to reveal</small></button>
+        <button class="memory-card memory-two" data-memory="The teasing never ends. One of us says something silly, and the other makes sure it is never forgotten."><span class="memory-emoji">😜</span><strong>Endless teasing</strong><small>Tap to reveal</small></button>
+        <button class="memory-card memory-three" data-memory="Even after a tiny fight, we somehow find our way back to laughing. That is one of my favourite things about us."><span class="memory-emoji">✨</span><strong>Back to laughing</strong><small>Tap to reveal</small></button>
+      </div>
+      <div class="memory-reveal" id="memoryReveal" role="status" aria-live="polite">Choose a memory to open its little message.</div>
+      <div class="button-row"><button class="secondary-btn" data-back="museum">← Back</button><button class="primary-btn" data-next="gift">There's one last thing <span>↗</span></button></div>
+    </section>
+
+    <section class="scene" id="gift" aria-labelledby="gift-title">
+      <div class="section-heading">
+        <p class="eyebrow">03 / A LITTLE SURPRISE</p>
+        <h2 id="gift-title">One box. <span class="gradient-text">One message.</span></h2>
+        <p>Logan, your final surprise is waiting. Tap the box to open it.</p>
+      </div>
+      <button class="gift-wrap" id="giftButton" aria-label="Open the surprise gift">
+        <span class="gift-spark spark-a">✦</span><span class="gift-spark spark-b">✧</span>
+        <span class="gift-box"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span><span class="gift-bow"></span></span>
+        <span class="gift-hint">TAP TO OPEN</span>
+      </button>
+      <div class="gift-message" id="giftMessage" aria-live="polite"><span class="message-kicker">A MESSAGE FOR YOU</span><p>Behind all the silly fights and endless teasing, there's something I really want you to know…</p><button class="primary-btn" id="continueButton">Read my message <span>↗</span></button></div>
+      <div class="button-row"><button class="secondary-btn" data-back="memories">← Back</button></div>
+    </section>
+
+    <section class="scene final-scene" id="final" aria-labelledby="final-title">
+      <div class="final-stars">✦　✧　·　✦　·　✧</div>
+      <div class="final-card glass-panel">
+        <div class="heart-orbit"><span>♥</span></div>
+        <p class="eyebrow">MISSION COMPLETE</p>
+        <h2 id="final-title">To my <span class="gradient-text">Unlimited Trouble</span>, Logan</h2>
+        <p class="final-message">We may argue over the silliest things, tease each other for no reason and drive each other a little crazy. But those little moments are what make this friendship special.</p>
+        <p class="final-message">Thank you for being part of my story. No matter how much trouble you cause, I hope we never run out of reasons to laugh. Stay wonderfully you. 💜</p>
+        <p class="signature">— Your partner in chaos ✨</p>
+        <button class="primary-btn" id="replayButton">Replay our adventure ↻</button>
+      </div>
+      <p class="final-footnote">A friendship this chaotic deserves its own universe.</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
